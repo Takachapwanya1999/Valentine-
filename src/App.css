@@ -1,0 +1,375 @@
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #fce4ec;
+  width: 100vw;
+  position: fixed;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+}
+
+.question-container, .response-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.gif-image {
+  height: 200px;
+  border-radius: 10px;
+}
+
+.question-text {
+  font-size: 2.5rem;
+  color: #d81b60;
+  margin: 0;
+}
+
+.buttons-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.yes-button {
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.yes-button:hover {
+  background-color: #45a049;
+}
+
+.no-button {
+  background-color: #f44336;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.no-button:hover {
+  background-color: #d32f2f;
+}
+
+.text-success {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #d81b60;
+}
+
+/* ===== CRYING SCENE STYLES ===== */
+.crying-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #e3f2fd 0%, #bbdefb 100%);
+  overflow: hidden;
+}
+
+/* Crying Guy */
+.crying-guy {
+  position: absolute;
+  bottom: 20%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: left 0.1s linear;
+}
+
+.guy-body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.guy-head {
+  font-size: 80px;
+  position: relative;
+}
+
+.face {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.eye {
+  position: absolute;
+  top: 25px;
+  width: 12px;
+  height: 12px;
+  background: #333;
+  border-radius: 50%;
+}
+
+.eye.left {
+  left: 15px;
+}
+
+.eye.right {
+  right: 15px;
+}
+
+.tear-stream {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.tear {
+  width: 8px;
+  height: 12px;
+  background: linear-gradient(to bottom, #4fc3f7, #0288d1);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  position: absolute;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.sad-mouth {
+  font-size: 30px;
+  margin-top: 40px;
+  animation: sob 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes sob {
+  0% { transform: scaleY(1); }
+  100% { transform: scaleY(0.8); }
+}
+
+.guy-torso {
+  font-size: 60px;
+  margin-top: -10px;
+}
+
+.guy-arm {
+  position: absolute;
+  font-size: 40px;
+  top: 70px;
+}
+
+.guy-arm.left {
+  left: -20px;
+  transform-origin: top center;
+}
+
+.guy-arm.right {
+  right: -20px;
+  transform-origin: top center;
+}
+
+/* Rising Tear Water */
+.tear-water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: linear-gradient(to top, #01579b 0%, #4fc3f7 50%, #81d4fa 100%);
+  z-index: 5;
+  transition: height 0.1s linear;
+  overflow: hidden;
+}
+
+.water-surface {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 20px;
+  overflow: hidden;
+}
+
+.wave {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 200%;
+  height: 20px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120' preserveAspectRatio='none'%3E%3Cpath d='M0,60 C200,120 400,0 600,60 C800,120 1000,0 1200,60 L1200,120 L0,120 Z' fill='%2381d4fa' opacity='0.5'/%3E%3C/svg%3E") repeat-x;
+  animation: wave 3s linear infinite;
+}
+
+.wave:nth-child(2) {
+  animation-delay: -1s;
+  opacity: 0.7;
+}
+
+.wave:nth-child(3) {
+  animation-delay: -2s;
+  opacity: 0.4;
+}
+
+@keyframes wave {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Bubbles */
+.bubbles {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bubble {
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Drowned Message */
+.drowned-message {
+  position: absolute;
+  top: 20%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: #d81b60;
+  text-align: center;
+  z-index: 20;
+  text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.save-me {
+  font-size: 1.5rem;
+  color: #1565c0;
+  margin-top: 10px;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.05); }
+}
+
+/* Floating Buttons */
+.buttons-floating {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  transition: bottom 0.1s linear;
+}
+
+.save-button {
+  font-size: 24px;
+  padding: 15px 30px;
+  background: linear-gradient(45deg, #4caf50, #8bc34a);
+  border-radius: 50px;
+  animation: glow 1s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(76, 175, 80, 0.5); }
+  to { box-shadow: 0 0 40px rgba(76, 175, 80, 0.8), 0 0 60px rgba(139, 195, 74, 0.6); }
+}
+
+/* Corner */
+.corner {
+  position: absolute;
+  bottom: 15%;
+  left: 2%;
+  font-size: 80px;
+  opacity: 0.6;
+  z-index: 1;
+}
+
+/* ===== HAPPY ENDING STYLES ===== */
+.happy-ending-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 50%, #f48fb1 100%);
+  overflow: hidden;
+}
+
+.hearts-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  left: 50%;
+  font-size: 30px;
+}
+
+.kiss-gif {
+  height: 250px;
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.love-message {
+  font-size: 2rem;
+  color: #880e4f;
+  margin-top: 20px;
+  font-weight: 500;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .question-text {
+    font-size: 1.8rem;
+  }
+
+  .guy-head {
+    font-size: 60px;
+  }
+
+  .drowned-message {
+    font-size: 1.8rem;
+  }
+
+  .save-button {
+    font-size: 18px;
+    padding: 12px 24px;
+  }
+
+  .corner {
+    font-size: 60px;
+  }
+}
